@@ -157,7 +157,7 @@ const FormularioPeliculas = () => {
           </Card.Body>
         </Card>
       </section>
-      <ListaPeliculas></ListaPeliculas>
+      <ListaPeliculas peliculas={peliculas}></ListaPeliculas>
     </>
   );
 };

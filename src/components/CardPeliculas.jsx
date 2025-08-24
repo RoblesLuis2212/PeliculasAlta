@@ -2,28 +2,30 @@ import React from "react";
 import { Card } from "react-bootstrap";
 import Button from "react-bootstrap/Button";
 
-const CardPeliculas = () => {
+const CardPeliculas = ({ pelicula }) => {
   return (
-    <Card className="mt-3">
+    <Card className="mt-3 h-100">
       <Card.Header>
-        <h5 className="text-center">Titulo Pelicula</h5>
+        <h5 className="text-center">{pelicula.nombrePelicula}</h5>
       </Card.Header>
       <Card.Body className="d-flex flex-column justify-content-center align-items-center">
         <img
-          src="https://i.pinimg.com/736x/75/1f/54/751f5482facac19cff49ca5e0a0861cf.jpg"
+          src={pelicula.portada}
           alt="portada pelicula"
           className="portadaPelicula"
         />
         <div className="informacion mt-2">
           <p>
-            <strong>Descripcion:</strong> Hacer una joda sale mal
+            <strong>Descripcion:</strong> {pelicula.descripcionPelicula}
           </p>
           <p>
-            <strong>Genero:</strong> Drama
+            <strong>Genero:</strong> {pelicula.generoPelicula}
           </p>
         </div>
       </Card.Body>
-      <Button varaint="warning">Eliminar</Button>
+      <Button varaint="warning" className="mx-4 mb-4">
+        Eliminar
+      </Button>
     </Card>
   );
 };

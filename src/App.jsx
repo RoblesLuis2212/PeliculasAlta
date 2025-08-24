@@ -1,9 +1,12 @@
 import Footer from "./components/Footer";
+import FormularioPeliculas from "./components/FormularioPeliculas";
 
 function App() {
   return (
     <>
-      <main></main>
+      <main>
+        <FormularioPeliculas></FormularioPeliculas>
+      </main>
       <Footer></Footer>
     </>
   );

@@ -1,8 +1,32 @@
 import { Card, Container } from "react-bootstrap";
 import Button from "react-bootstrap/Button";
 import { Form, Row, Col } from "react-bootstrap";
+import { useForm } from "react-hook-form";
+import { useEffect, useState } from "react";
 
 const FormularioPeliculas = () => {
+  //Logica del componente
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors },
+  } = useForm();
+
+  const peliculasLocalStorage =
+    JSON.parse(localStorage.getItem("movieKey")) || [];
+
+  const [peliculas, setPeliculas] = useState(peliculasLocalStorage);
+
+  useEffect(() => {
+    localStorage.setItem("moviekey", JSON.stringify(peliculas));
+  }, [peliculas]);
+
+  const postValidacion = (data) => {
+    setPeliculas([...peliculas, data]);
+    reset();
+  };
+
   return (
     <section className="container mt-5">
       <Card className="shadow">
@@ -10,7 +34,7 @@ const FormularioPeliculas = () => {
           <h4 className="text-center">Ingresa tu pelicula preferida!</h4>
         </Card.Header>
         <Card.Body>
-          <Form>
+          <Form onSubmit={handleSubmit(postValidacion)}>
             {/*nombre de la pelicula*/}
             <Form.Group as={Row} className="mb-3" controlId="nombrePelicula">
               <Form.Label column sm={3}>
@@ -20,7 +44,23 @@ const FormularioPeliculas = () => {
                 <Form.Control
                   type="text"
                   placeholder="ej: El Titanic"
+                  {...register("nombrePelicula", {
+                    required: "el nombre de la pelicula es un dato requerido",
+                    minLength: {
+                      value: 4,
+                      message:
+                        "el nombre de la pelicula debe contener minimo 4 caracteres",
+                    },
+                    maxLength: {
+                      value: 50,
+                      message:
+                        "el nombre de la pelicula debe contener maximo 50 caracteres",
+                    },
+                  })}
                 ></Form.Control>
+                <Form.Text className="text-danger">
+                  {errors.nombrePelicula?.message}
+                </Form.Text>
               </Col>
             </Form.Group>
             {/* descripcion de la pelicula */}
@@ -36,7 +76,24 @@ const FormularioPeliculas = () => {
                 <Form.Control
                   type="text"
                   placeholder="ej: el barco que se hunde"
+                  {...register("descripcionPelicula", {
+                    required:
+                      "la descripcion de la pelicula es un dato requerido",
+                    minLength: {
+                      value: 10,
+                      message:
+                        "el campo descripcion debe contener minimo 10 caracteres",
+                    },
+                    maxLength: {
+                      value: 70,
+                      message:
+                        "el campo descripcion debe contener maximo 70 caracteres",
+                    },
+                  })}
                 ></Form.Control>
+                <Form.Text className="text-danger">
+                  {errors.descripcionPelicula?.message}
+                </Form.Text>
               </Col>
             </Form.Group>
             {/* genero de la pelicula */}
@@ -48,7 +105,23 @@ const FormularioPeliculas = () => {
                 <Form.Control
                   type="text"
                   placeholder="ej: drama"
+                  {...register("generoPelicula", {
+                    required: "el genero de la pelicula es un dato requerido",
+                    minLength: {
+                      value: 5,
+                      message:
+                        "el campo genero debe contener minimo 5 caracteres",
+                    },
+                    maxLength: {
+                      value: 20,
+                      message:
+                        "el campo genero debe contener maximo 20 caracteres",
+                    },
+                  })}
                 ></Form.Control>
+                <Form.Text className="text-danger">
+                  {errors.generoPelicula?.message}
+                </Form.Text>
               </Col>
             </Form.Group>
 

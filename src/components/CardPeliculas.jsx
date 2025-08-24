@@ -2,7 +2,7 @@ import React from "react";
 import { Card } from "react-bootstrap";
 import Button from "react-bootstrap/Button";
 
-const CardPeliculas = ({ pelicula }) => {
+const CardPeliculas = ({ pelicula, borrarPelicula }) => {
   return (
     <Card className="mt-3 h-100">
       <Card.Header>
@@ -23,7 +23,11 @@ const CardPeliculas = ({ pelicula }) => {
           </p>
         </div>
       </Card.Body>
-      <Button varaint="warning" className="mx-4 mb-4">
+      <Button
+        varaint="warning"
+        className="mx-4 mb-4"
+        onClick={() => borrarPelicula(pelicula.nombrePelicula)}
+      >
         Eliminar
       </Button>
     </Card>

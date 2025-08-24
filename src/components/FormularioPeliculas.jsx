@@ -28,6 +28,13 @@ const FormularioPeliculas = () => {
     reset();
   };
 
+  const borrarPelicula = (nombrePelicula) => {
+    const filtrarNombre = peliculas.filter(
+      (itemPelicula) => itemPelicula.nombrePelicula != nombrePelicula
+    );
+    setPeliculas(filtrarNombre);
+  };
+
   return (
     <>
       <section className="container mt-5">
@@ -157,7 +164,10 @@ const FormularioPeliculas = () => {
           </Card.Body>
         </Card>
       </section>
-      <ListaPeliculas peliculas={peliculas}></ListaPeliculas>
+      <ListaPeliculas
+        peliculas={peliculas}
+        borrarPelicula={borrarPelicula}
+      ></ListaPeliculas>
     </>
   );
 };

@@ -126,6 +126,27 @@ const FormularioPeliculas = () => {
                   </Form.Text>
                 </Col>
               </Form.Group>
+              {/* URL portada pelicula */}
+              <Form.Group as={Row} className="mb-3" controlId="portadaPelicula">
+                <Form.Label column sm={3}>
+                  Portada (Opcional):
+                </Form.Label>
+                <Col sm={9}>
+                  <Form.Control
+                    type="text"
+                    placeholder="ej: ingresa una URL"
+                    {...register("portada", {
+                      pattern: {
+                        value: /^(https?:\/\/.*\.(?:png|jpg|jpeg|gif|webp))$/i,
+                        message: "la URL ingresada es invalida",
+                      },
+                    })}
+                  ></Form.Control>
+                  <Form.Text className="text-danger">
+                    {errors.portadaPelicula?.message}
+                  </Form.Text>
+                </Col>
+              </Form.Group>
 
               <div className="text-center mt-4">
                 <Button variant="primary" type="submit">

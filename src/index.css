@@ -6,3 +6,8 @@
 main{
     flex-grow: 1;
 }
+.portadaPelicula{
+    width: 150px;
+    height: 200px;
+    border-radius: 10px;
+}
